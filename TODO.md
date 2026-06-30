@@ -1,24 +1,38 @@
-# Stripe Integration TODO (ShopEZ)
+# ShopEZ Extension TODO
 
-- [ ] Verify/align Order schema with required fields/enums (paymentMethod: COD/STRIPE; paymentStatus: Pending/Paid/Failed; stripeSessionId; stripePaymentIntentId)
-- [ ] Create `server/config/stripe.js` and refactor Stripe usage in payment controller
-- [ ] Update `server/controllers/paymentController.js`:
-  - [ ] Use paymentMethod = 'STRIPE' and store stripePaymentIntentId
-  - [ ] Confirm session idempotently and update paymentStatus + orderStatus
-  - [ ] Restore stock on failure
-- [ ] Ensure redirects from Stripe Checkout Session go to:
-  - [ ] Success: `/payment/success?payment=success&session_id=...`
-  - [ ] Cancel: `/payment/cancelled?payment=cancelled`
-- [ ] Update frontend Checkout page:
-  - [ ] COD sets paymentMethod 'COD'
-  - [ ] Stripe sets paymentMethod 'STRIPE'
-- [ ] Add pages:
-  - [ ] `client/src/pages/PaymentSuccess.jsx`
-  - [ ] `client/src/pages/PaymentCancelled.jsx`
-- [ ] Wire new pages in `client/src/App.jsx`
-- [x] Update Orders page to avoid double-confirming payments
+## Backend (models + APIs)
+- [x] Extend `server/models/User.js` with required profile + account fields.
 
-- [ ] Update AdminDashboard Orders table with payment columns + filtering (Paid/Pending/Failed)
-- [ ] Update env guidance (server/client .env) and install missing packages if needed
 
+
+- [x] Extend `server/models/Order.js` with required admin tracking/invoice fields.
+
+- [ ] Update/extend auth controller
+- [ ] Add admin APIs: dashboard, users, orders, products.
+- [ ] Add admin product delete endpoint already exists; ensure it matches required signature.
+- [ ] Add admin order update endpoint matching `PUT /api/admin/orders/:id`.
+- [ ] Add user order history APIs: `GET /api/orders/history` and `GET /api/orders/:id`.
+
+## Frontend (admin + user dashboard UX)
+- [ ] Replace `client/src/pages/AdminDashboard.jsx` with professional analytics dashboard + sidebar/top navigation + sections.
+- [ ] Implement product management table (search/filter/pagination/modal/confirm delete).
+- [ ] Implement order management table (status dropdown, payment status, update/cancel actions).
+- [ ] Implement user management table (search/pagination/actions).
+- [ ] Implement analytics charts using Chart.js.
+- [ ] Build User Dashboard layout with sidebar navigation.
+- [ ] Upgrade Profile page (profile image upload, edit fields).
+- [ ] Create Order History page.
+- [ ] Create Order Details page with timeline placeholder.
+
+## Integration + Security
+- [ ] Update `client/src/services/api.js` with all new endpoints.
+- [ ] Ensure admin pages are protected and only admins can access.
+- [ ] Ensure user pages show only user-specific data.
+
+## Verification
+- [ ] Run backend and frontend, verify flows:
+  - [ ] Admin dashboard loads overview cards.
+  - [ ] Product CRUD works.
+  - [ ] Admin can update order status.
+  - [ ] User can edit profile + view order history/details.
 

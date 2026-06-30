@@ -64,20 +64,51 @@ const orderSchema = new mongoose.Schema(
       enum: ['COD', 'STRIPE'],
       default: 'COD',
     },
+
+    // Backward compatible aliases (old documents might already have these fields)
+    // No schema changes here; just ensuring admin APIs rely on these fields.
+
     paymentStatus: {
       type: String,
       enum: ['Pending', 'Paid', 'Failed'],
       default: 'Pending',
     },
+
+    trackingNumber: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+
+    estimatedDelivery: {
+      type: Date,
+    },
+
+    invoiceNumber: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+
     stripeSessionId: {
       type: String,
     },
+
     stripePaymentIntentId: {
       type: String,
     },
+
     orderStatus: {
       type: String,
-      enum: ['Pending Payment', 'Order Placed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'],
+      enum: [
+        'Order Placed',
+        'Processing',
+        'Packed',
+        'Shipped',
+        'Out For Delivery',
+        'Delivered',
+        'Cancelled',
+      ],
       default: 'Order Placed',
     },
   },

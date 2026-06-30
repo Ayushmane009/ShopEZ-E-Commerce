@@ -42,8 +42,8 @@ const Footer = () => {
           <div className="col-lg-3 col-md-6">
             <h6 className="footer-heading">Contact Us</h6>
             <ul className="list-unstyled footer-links footer-contact">
-              <li><FiMapPin size={14} /> <span>123 Fashion Street, Mumbai</span></li>
-              <li><FiPhone size={14} /> <span>+91 98765 43210</span></li>
+              <li><FiMapPin size={14} /> <span>Madhava Road, Kolhapur</span></li>
+              <li><FiPhone size={14} /> <span>+91 7498600985</span></li>
               <li><FiMail size={14} /> <span>support@shopez.com</span></li>
             </ul>
           </div>
@@ -54,7 +54,7 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} ShopEZ. All rights reserved.
           </p>
           <p className="text-secondary mb-0 small">
-            Built with ❤️ using MERN Stack
+            Built By Ayush Mane
           </p>
         </div>
       </div>
