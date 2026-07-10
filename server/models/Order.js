@@ -99,18 +99,19 @@ const orderSchema = new mongoose.Schema(
     },
 
     orderStatus: {
-      type: String,
-      enum: [
-        'Order Placed',
-        'Processing',
-        'Packed',
-        'Shipped',
-        'Out For Delivery',
-        'Delivered',
-        'Cancelled',
-      ],
-      default: 'Order Placed',
-    },
+  type: String,
+  enum: [
+    'Pending Payment',
+    'Order Placed',
+    'Processing',
+    'Packed',
+    'Shipped',
+    'Out For Delivery',
+    'Delivered',
+    'Cancelled',
+  ],
+  default: 'Pending Payment',
+},
   },
   { timestamps: true }
 );

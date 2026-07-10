@@ -78,7 +78,7 @@ export const createCheckoutSession = async (req, res) => {
       totalAmount: grandTotal,
       paymentMethod: 'STRIPE',
       paymentStatus: 'Pending',
-      orderStatus: 'Pending Payment',
+      orderStatus: 'Order Placed',
     });
 
     // Reduce stock for products in order
